@@ -18,9 +18,3 @@ Feito com **Angular 22** (componentes standalone e signals), CSS puro e nenhuma 
 npm install
 npm start
 ```
-
-Abra http://localhost:4300
-
-## Onde editar
-
-Todo o conteúdo (textos, projetos, links e tecnologias) fica em `src/app/dados/perfil.ts`.
