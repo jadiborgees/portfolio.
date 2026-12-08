@@ -1,0 +1,585 @@
+.projetos {
+  --linha: rgba(0, 0, 0, 0.12);
+  --cinza: #6b6b6b;
+
+  padding: 120px 0 120px;
+
+  overflow: hidden;
+}
+
+/* PAREDE CURVA */
+
+.palco {
+  position: relative;
+
+  height: clamp(300px, 36vw, 460px);
+
+  perspective: 1100px;
+  perspective-origin: 50% 50%;
+  transform-style: preserve-3d;
+
+  touch-action: pan-y;
+  user-select: none;
+
+  outline: none;
+}
+
+.palco:focus-visible {
+  outline: 1px dashed #000;
+  outline-offset: -8px;
+}
+
+.card {
+  position: absolute;
+
+  left: 50%;
+  top: 0;
+
+  width: clamp(220px, 27vw, 420px);
+  height: 100%;
+  margin-left: calc(clamp(220px, 27vw, 420px) / -2);
+
+  overflow: hidden;
+
+  background: var(--cor);
+
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
+
+  backface-visibility: hidden;
+
+  transition: opacity 0.4s;
+
+  will-change: transform;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+
+  pointer-events: none;
+
+  transition: transform 1.2s var(--ease);
+}
+
+.card--ativo:hover img {
+  transform: scale(1.05);
+}
+
+.card__tipografia {
+  position: absolute;
+  inset: 0;
+
+  display: grid;
+  place-items: center;
+
+  padding: 24px;
+
+  color: #fff;
+
+  font-family: var(--fonte-display);
+  font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.card__legenda {
+  position: absolute;
+  inset: auto 0 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: 60px 20px 18px;
+
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.8), transparent);
+  color: #fff;
+
+  font-family: var(--fonte-display);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.card__legenda small {
+  opacity: 0.7;
+
+  font-family: var(--fonte-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+}
+
+/* BARRA: "PROJETOS" + SETAS */
+
+.projetos__barra {
+  margin-top: 48px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+
+  gap: 20px;
+}
+
+.projetos__titulo {
+  font-family: var(--fonte-display);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.projetos__setas {
+  display: flex;
+  align-items: center;
+
+  gap: 16px;
+
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+}
+
+.projetos__setas button {
+  width: 50px;
+  height: 50px;
+
+  border: 1px solid var(--linha);
+  border-radius: 50%;
+
+  transition: background 0.3s, color 0.3s;
+}
+
+.projetos__setas button:hover {
+  background: var(--tinta);
+  color: var(--claro);
+}
+
+/* DETALHE */
+
+.detalhe {
+  margin-top: 40px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 20px 64px;
+
+  padding-top: 32px;
+
+  border-top: 1px solid var(--linha);
+
+  animation: entrar 0.7s var(--ease);
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+.detalhe__cabeca {
+  grid-row: span 2;
+}
+
+.detalhe__ano,
+.detalhe__tipo {
+  color: var(--cinza);
+
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+}
+
+.detalhe h3 {
+  margin: 6px 0;
+
+  font-family: var(--fonte-display);
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.detalhe__resumo {
+  font-size: 1.05rem;
+}
+
+.detalhe__destaques {
+  list-style: none;
+
+  display: grid;
+
+  gap: 6px;
+
+  color: var(--cinza);
+}
+
+.detalhe__destaques li::before {
+  content: '→ ';
+
+  color: var(--tinta);
+}
+
+.detalhe__rodape {
+  grid-column: 1 / -1;
+
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 14px;
+}
+
+.detalhe__tags {
+  list-style: none;
+
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 8px;
+
+  margin-right: auto;
+}
+
+.detalhe__tags li {
+  padding: 6px 14px;
+
+  border: 1px solid var(--linha);
+  border-radius: 999px;
+
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+}
+
+.detalhe__link {
+  padding: 12px 22px;
+
+  border-radius: 999px;
+
+  background: var(--tinta);
+  color: var(--claro);
+
+  font-size: 0.85rem;
+  font-weight: 500;
+
+  transition: opacity 0.3s;
+}
+
+.detalhe__link:hover {
+  opacity: 0.8;
+}
+
+@media (max-width: 760px) {
+
+  .projetos {
+    padding: 90px 0;
+  }
+
+  .palco {
+    height: 340px;
+  }
+
+  .card {
+    width: 66vw;
+    margin-left: -33vw;
+  }
+
+  .detalhe {
+    grid-template-columns: 1fr;
+  }
+
+  .detalhe__cabeca {
+    grid-row: auto;
+  }
+}
+
+/* prints de site: mostra o topo da página com o título */
+.card img[src*="-site"] {
+  object-position: 18% top;
+}
+
+
+/* ========================================
+   NOTEBOOK COM O SITE NA TELA
+======================================== */
+
+.card--notebook {
+  background:
+    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cor) 55%, #fff) 0%, var(--cor) 70%);
+}
+
+.notebook {
+  position: absolute;
+
+  left: 50%;
+  top: 42%;
+
+  width: 104%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  transform: translate(-50%, -50%);
+
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
+}
+
+/* tampa com a tela */
+.notebook__tela {
+  position: relative;
+
+  width: 84%;
+  aspect-ratio: 16 / 10;
+
+  padding: 3.2% 3.2% 4%;
+
+  border-radius: 10px 10px 0 0;
+
+  background: #1b1b1d;
+
+  box-shadow: inset 0 0 0 1px #3a3a3e;
+}
+
+/* câmera */
+.notebook__tela::before {
+  content: '';
+
+  position: absolute;
+
+  left: 50%;
+  top: 1.2%;
+
+  width: 5px;
+  height: 5px;
+
+  margin-left: -2.5px;
+
+  border-radius: 50%;
+
+  background: #3d3d42;
+}
+
+.notebook__tela img {
+  width: 100%;
+  height: 100%;
+
+  border-radius: 2px;
+
+  object-fit: cover;
+  object-position: top center;
+}
+
+/* base do teclado */
+.notebook__base {
+  position: relative;
+
+  width: 100%;
+  height: 10px;
+
+  border-radius: 0 0 14px 14px;
+
+  background: linear-gradient(180deg, #d9d9dc, #a7a7ac);
+}
+
+.notebook__base::before {
+  content: '';
+
+  position: absolute;
+
+  left: 50%;
+  top: 0;
+
+  width: 16%;
+  height: 4px;
+
+  transform: translateX(-50%);
+
+  border-radius: 0 0 6px 6px;
+
+  background: #8d8d92;
+}
+
+.card--ativo:hover .notebook__tela img {
+  transform: none;
+}
+
+
+/* ========================================
+   CELULAR RETO COM AS TELAS DO APP
+   (troca de página: a próxima tela entra por cima da anterior)
+======================================== */
+
+.celulares {
+  position: absolute;
+  inset: 0 0 16%;
+
+  display: grid;
+  place-items: center;
+}
+
+.celular {
+  position: relative;
+
+  width: 40%;
+  aspect-ratio: 9 / 19.5;
+
+  padding: 6px;
+
+  border-radius: 26px;
+
+  background: #111;
+
+  box-shadow:
+    inset 0 0 0 1.5px #3a3a3e,
+    0 24px 44px rgba(0, 0, 0, 0.45);
+}
+
+.celular__visor {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background: #f4f6fb;
+}
+
+.card .celular__tela {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: top;
+
+  opacity: 0;
+
+  animation: trocar-pagina calc(var(--total) * 2.8s) ease-in-out infinite;
+  animation-delay: calc(var(--i) * 2.8s);
+}
+
+/* cada tela: entra deslizando da direita (como navegar para outra página),
+   fica parada e some quando a próxima chega por cima */
+@keyframes trocar-pagina {
+  0% { opacity: 1; transform: translateX(100%); z-index: 2; }
+  6% { transform: translateX(0); }
+  20% { opacity: 1; transform: translateX(0); z-index: 2; }
+  21% { z-index: 1; }
+  26% { opacity: 1; transform: translateX(-25%); z-index: 1; }
+  27%, 100% { opacity: 0; transform: translateX(-25%); }
+}
+
+/* ========================================
+   TEMA CLARO <-> ESCURO (troca em loop, como um gif)
+======================================== */
+
+.notebook__tela {
+  overflow: hidden;
+}
+
+.notebook__alternativa {
+  position: absolute;
+
+  left: 3.2%;
+  top: 3.2%;
+
+  width: 93.6% !important;
+  height: 92.8% !important;
+
+  clip-path: inset(0 100% 0 0);
+
+  animation: tema-escuro 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* linha de luz que passa junto com a troca */
+.notebook__tema {
+  position: absolute;
+
+  top: 3.2%;
+  bottom: 4%;
+  left: 3.2%;
+
+  width: 2px;
+
+  background: #fff;
+  box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.7);
+
+  opacity: 0;
+
+  animation: tema-linha 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes tema-escuro {
+  0%, 30% { clip-path: inset(0 100% 0 0); }
+  45%, 80% { clip-path: inset(0 0 0 0); }
+  95%, 100% { clip-path: inset(0 0 0 100%); }
+}
+
+@keyframes tema-linha {
+  0%, 30% { left: 3.2%; opacity: 0; }
+  31% { opacity: 1; }
+  45% { left: 96.8%; opacity: 1; }
+  46%, 80% { opacity: 0; left: 3.2%; }
+  81% { opacity: 1; }
+  95% { left: 96.8%; opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+
+/* ========================================
+   VÁRIAS TELAS PASSANDO NO NOTEBOOK
+======================================== */
+
+.notebook__visor {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+
+  border-radius: 2px;
+
+  background: #0d0d0d;
+}
+
+.card .notebook__pagina {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: top center;
+
+  opacity: 0;
+
+  animation: trocar-pagina-4 calc(var(--total) * 3s) ease-in-out infinite;
+  animation-delay: calc(var(--i) * 3s);
+}
+
+/* versão para 4 telas (cada uma ocupa 25% do ciclo) */
+@keyframes trocar-pagina-4 {
+  0% { opacity: 1; transform: translateX(100%); z-index: 2; }
+  6% { transform: translateX(0); }
+  25% { opacity: 1; transform: translateX(0); z-index: 2; }
+  26% { z-index: 1; }
+  31% { opacity: 1; transform: translateX(-25%); z-index: 1; }
+  32%, 100% { opacity: 0; transform: translateX(-25%); }
+}

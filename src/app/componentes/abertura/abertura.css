@@ -1,0 +1,82 @@
+.abertura {
+  position: fixed;
+  inset: 0;
+
+  z-index: 9500;
+
+  display: grid;
+  place-items: center;
+
+  background: var(--preto);
+
+  transition: transform 0.9s var(--ease);
+}
+
+.abertura--saindo {
+  transform: translateY(-100%);
+}
+
+.abertura__anel {
+  position: relative;
+
+  width: min(300px, 70vw);
+  aspect-ratio: 1;
+
+  display: grid;
+  place-items: center;
+}
+
+.abertura__anel svg {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  animation: girar 6s linear infinite;
+}
+
+.abertura__anel path {
+  fill: none;
+  stroke: var(--branco);
+  stroke-width: 1.2;
+
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+
+  animation: desenhar 1.6s var(--ease) forwards;
+}
+
+.abertura__nome {
+  font-family: var(--fonte-display);
+  font-size: clamp(2.6rem, 9vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;
+
+  animation: aparecer 1s var(--ease) 0.3s both;
+}
+
+.abertura__contador {
+  position: absolute;
+
+  right: 32px;
+  bottom: 28px;
+
+  color: var(--cinza);
+
+  font-family: var(--fonte-mono);
+  font-size: 0.85rem;
+}
+
+@keyframes desenhar {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; letter-spacing: 0.6em; }
+}

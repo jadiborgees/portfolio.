@@ -1,0 +1,44 @@
+<section id="inicio" class="inicio" [class.inicio--pronto]="pronto()">
+
+  <h1
+    class="inicio__titulo"
+    [style.transform]="'translateY(' + rolagem() * 120 + 'px)'"
+  >
+    <span class="inicio__linha">Explore meu</span>
+    <span class="inicio__linha inicio__linha--apagada">Portfólio</span>
+  </h1>
+
+  <!-- RETRATO EM PRETO E BRANCO -->
+  <div
+    class="inicio__retrato"
+    [style.transform]="'translate(calc(-50% + ' + mx() * 10 + 'px),' + (my() * 6 - rolagem() * 60) + 'px)'"
+  >
+    @if (perfil.foto) {
+      <img [src]="perfil.foto" [alt]="perfil.nome + ' ' + perfil.sobrenome">
+    } @else {
+      <svg viewBox="0 0 400 460" role="img" [attr.aria-label]="perfil.nome + ' ' + perfil.sobrenome">
+        <defs>
+          <linearGradient id="pele" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a1a1a"/>
+            <stop offset="0.75" stop-color="#2b2b2b"/>
+            <stop offset="1" stop-color="#ecebe7" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path fill="url(#pele)" d="M200 40c-58 0-96 44-96 104 0 36 14 66 34 86-6 18-14 30-34 38-58 20-98 52-104 120l-4 72h408l-4-72c-6-68-46-100-104-120-20-8-28-20-34-38 20-20 34-50 34-86 0-60-38-104-96-104z"/>
+      </svg>
+    }
+  </div>
+
+  <!-- TEXTOS DOS CANTOS -->
+  <p class="inicio__canto inicio__canto--esq">
+    <span>{{ perfil.cargo }}</span>
+  </p>
+
+  <div class="inicio__canto inicio__canto--dir">
+    <p class="digitando" [attr.aria-label]="textoCompleto">
+      <span aria-hidden="true">{{ digitado() }}</span><i class="cursor-texto" aria-hidden="true">_</i>
+    </p>
+    <a href="#sobre" [class.visivel]="terminouDigitar()">Rolar ↓</a>
+  </div>
+
+</section>

@@ -1,0 +1,73 @@
+.stack {
+  padding: 120px 0;
+
+  border-block: 1px solid var(--linha);
+
+  overflow: hidden;
+}
+
+.stack .rotulo {
+  margin-bottom: 48px;
+}
+
+.trilho {
+  overflow: hidden;
+
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.trilho + .trilho {
+  margin-top: 12px;
+}
+
+.trilho__faixa {
+  display: flex;
+  align-items: center;
+
+  width: max-content;
+
+  animation: correr 38s linear infinite;
+}
+
+.trilho--reverso .trilho__faixa {
+  animation-direction: reverse;
+  animation-duration: 44s;
+}
+
+.trilho:hover .trilho__faixa {
+  animation-play-state: paused;
+}
+
+@keyframes correr {
+  to { transform: translateX(-50%); }
+}
+
+.tec {
+  padding: 0 28px;
+
+  font-family: var(--fonte-display);
+  font-size: clamp(2.4rem, 6vw, 5.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition: color 0.3s, -webkit-text-stroke-color 0.3s;
+}
+
+.tec--vazada {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--branco);
+}
+
+.tec:hover {
+  color: var(--acento);
+  -webkit-text-stroke-color: var(--acento);
+}
+
+.tec__ponto {
+  color: var(--acento);
+
+  font-size: 1.6rem;
+}

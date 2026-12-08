@@ -1,0 +1,32 @@
+<section id="sobre" class="sobre" #secao>
+
+  <div class="sobre__fixo">
+
+    <canvas class="sobre__tela" #tela aria-hidden="true"></canvas>
+
+    <div
+      class="sobre__card"
+      [style.clip-path]="recorte()"
+    >
+      <h2
+        class="sobre__titulo"
+        [style.opacity]="1 - textoVisivel()"
+      >
+        Sobre<br>mim
+      </h2>
+
+      <div
+        class="sobre__texto"
+        [style.opacity]="textoVisivel()"
+        [style.transform]="'translateY(' + (1 - textoVisivel()) * 30 + 'px)'"
+      >
+        <p class="rotulo"><b>( 01 )</b> Quem sou eu</p>
+        @for (paragrafo of perfil.sobre; track $index) {
+          <p>{{ paragrafo }}</p>
+        }
+      </div>
+    </div>
+
+  </div>
+
+</section>

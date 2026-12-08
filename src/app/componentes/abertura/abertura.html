@@ -1,0 +1,12 @@
+<div class="abertura" [class.abertura--saindo]="saindo()" aria-hidden="true">
+
+  <div class="abertura__anel">
+    <svg viewBox="0 0 300 300">
+      <path [attr.d]="caminho" pathLength="1" />
+    </svg>
+    <span class="abertura__nome">JADI</span>
+  </div>
+
+  <span class="abertura__contador">{{ progresso() }}%</span>
+
+</div>

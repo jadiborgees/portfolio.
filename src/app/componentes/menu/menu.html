@@ -1,0 +1,41 @@
+<header class="menu">
+
+  <div class="menu__barra">
+
+    <a href="#inicio" class="menu__logo" aria-label="Início">
+      {{ (perfil.nome + ' ' + perfil.sobrenome).toUpperCase() }}<span>●</span>
+    </a>
+
+    <nav class="menu__links" aria-label="Seções">
+      @for (link of links; track link.ancora) {
+        <a [href]="link.ancora">{{ link.rotulo }}</a>
+      }
+    </nav>
+
+    <div class="menu__direita">
+      <span class="menu__local">SP · {{ hora() }}</span>
+      <a [href]="perfil.github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GH</a>
+      <a [href]="perfil.linkedin" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">IN</a>
+    </div>
+
+    <button
+      type="button"
+      class="menu__botao"
+      [attr.aria-expanded]="aberto()"
+      aria-label="Abrir menu"
+      (click)="alternar()"
+    >
+      <span></span><span></span>
+    </button>
+
+  </div>
+
+  <div class="menu__tela" [class.menu__tela--aberta]="aberto()">
+    @for (link of links; track link.ancora; let i = $index) {
+      <a [href]="link.ancora" [style.--i]="i" (click)="fechar()">
+        <small>0{{ i + 1 }}</small>{{ link.rotulo }}
+      </a>
+    }
+  </div>
+
+</header>

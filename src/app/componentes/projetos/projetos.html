@@ -1,0 +1,127 @@
+<section id="projetos" class="projetos secao-clara">
+
+  <!-- PALCO 3D -->
+  <div
+    class="palco"
+    tabindex="0"
+    role="region"
+    aria-roledescription="carrossel"
+    aria-label="Projetos. Use as setas do teclado para navegar."
+    (pointerdown)="comecar($event)"
+    (pointermove)="mover($event)"
+    (pointerup)="soltar()"
+    (pointercancel)="soltar()"
+    (pointerleave)="soltar()"
+  >
+    @for (projeto of projetos; track projeto.id; let i = $index) {
+
+      <button
+        type="button"
+        class="card"
+        [class.card--ativo]="i === ativo()"
+        [class.card--notebook]="projeto.notebook || projeto.celulares?.length"
+        [style]="estilo(i)"
+        [style.--cor]="projeto.cor"
+        [attr.aria-label]="projeto.nome"
+        [attr.aria-current]="i === ativo()"
+        (click)="escolher(i)"
+      >
+        @if (projeto.celulares?.length) {
+          <!-- um celular com as telas do app passando, como um gif -->
+          <span class="celulares" aria-hidden="true">
+            <span class="celular" [style.--total]="projeto.celulares!.length">
+              <span class="celular__visor">
+                @for (tela of projeto.celulares; track tela; let c = $index) {
+                  <img class="celular__tela" [src]="tela" alt="" draggable="false" [style.--i]="c">
+                }
+              </span>
+            </span>
+          </span>
+        } @else if (projeto.notebook && projeto.imagem) {
+          <span class="notebook" aria-hidden="true">
+            <span class="notebook__tela">
+              @if (projeto.telas?.length) {
+                <span class="notebook__visor" [style.--total]="projeto.telas!.length">
+                  @for (tela of projeto.telas; track tela; let t = $index) {
+                    <img class="notebook__pagina" [src]="tela" alt="" draggable="false" [style.--i]="t">
+                  }
+                </span>
+              } @else {
+                <img [src]="projeto.imagem" alt="" draggable="false">
+              }
+              @if (projeto.imagemAlternativa) {
+                <img class="notebook__alternativa" [src]="projeto.imagemAlternativa" alt="" draggable="false">
+                <span class="notebook__tema"></span>
+              }
+            </span>
+            <span class="notebook__base"></span>
+          </span>
+        } @else if (projeto.imagem) {
+          <img [src]="projeto.imagem" [alt]="''" draggable="false">
+        } @else {
+          <span class="card__tipografia" aria-hidden="true">{{ projeto.nome }}</span>
+        }
+
+        <span class="card__legenda">
+          <small>{{ projeto.tipo }}</small>
+          {{ projeto.nome }}
+        </span>
+      </button>
+
+    }
+  </div>
+
+  <div class="container projetos__barra">
+    <h2 class="projetos__titulo">Projetos</h2>
+
+    <div class="projetos__setas">
+      <button type="button" aria-label="Projeto anterior" (click)="ir(-1)">←</button>
+      <span>{{ ativo() + 1 | number:'2.0-0' }} / {{ projetos.length | number:'2.0-0' }}</span>
+      <button type="button" aria-label="Próximo projeto" (click)="ir(1)">→</button>
+    </div>
+  </div>
+
+
+  <!-- DETALHE DO PROJETO ATIVO -->
+  @for (p of [atual()]; track p.id) {
+
+    <article class="container detalhe" aria-live="polite">
+
+      <div class="detalhe__cabeca">
+        <span class="detalhe__ano">{{ p.ano }}</span>
+        <h3>{{ p.nome }}</h3>
+        <span class="detalhe__tipo">{{ p.tipo }}</span>
+      </div>
+
+      <p class="detalhe__resumo">{{ p.resumo }}</p>
+
+      <ul class="detalhe__destaques">
+        @for (d of p.destaques; track d) {
+          <li>{{ d }}</li>
+        }
+      </ul>
+
+      <div class="detalhe__rodape">
+        <ul class="detalhe__tags">
+          @for (t of p.tecnologias; track t) {
+            <li>{{ t }}</li>
+          }
+        </ul>
+
+        @if (p.github) {
+          <a class="detalhe__link" [href]="p.github" target="_blank" rel="noopener noreferrer">
+            Ver código <span aria-hidden="true">↗</span>
+          </a>
+        }
+        @if (p.site) {
+          <a class="detalhe__link" [href]="p.site" target="_blank" rel="noopener noreferrer">
+            Ver online <span aria-hidden="true">↗</span>
+          </a>
+        }
+      </div>
+
+    </article>
+
+  }
+
+</section>

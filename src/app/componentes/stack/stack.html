@@ -1,0 +1,22 @@
+<section id="stack" class="stack">
+
+  <div class="container">
+    <p class="rotulo" appRevelar><b>( 03 )</b> Ferramentas do dia a dia</p>
+  </div>
+
+  @for (linha of linhas; track $index; let par = $even) {
+    <div class="trilho" [class.trilho--reverso]="!par" aria-label="Tecnologias">
+      <div class="trilho__faixa">
+        @for (n of [1, 2]; track n) {
+          @for (t of linha; track t; let i = $index) {
+            <span class="tec" [class.tec--vazada]="i % 2 === 1" data-cursor>
+              {{ t }}
+            </span>
+            <span class="tec__ponto" aria-hidden="true">✦</span>
+          }
+        }
+      </div>
+    </div>
+  }
+
+</section>

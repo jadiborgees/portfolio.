@@ -1,0 +1,47 @@
+<section id="trajetoria" class="trajetoria">
+
+  <p class="rotulo trajetoria__topo"><b>( 02 )</b> Trajetória / experiência</p>
+
+  @for (t of [atual()]; track t.aba) {
+
+    <!-- PALAVRAS VAZADAS AO FUNDO -->
+    <div class="trajetoria__fundo" aria-hidden="true">
+      <span>{{ t.fundo[0] }}</span>
+      <span>{{ t.fundo[1] }}</span>
+    </div>
+
+    <div class="trajetoria__conteudo">
+
+      <h2 class="glitch" [attr.data-texto]="t.titulo[0] + ' ' + t.titulo[1]">
+        {{ t.titulo[0] }}<br>{{ t.titulo[1] }}
+      </h2>
+
+      <p class="trajetoria__texto">{{ t.texto }}</p>
+
+      <dl class="trajetoria__itens">
+        @for (item of t.itens; track item.rotulo) {
+          <div>
+            <dt>{{ item.rotulo }}</dt>
+            <dd>{{ item.valor }}</dd>
+          </div>
+        }
+      </dl>
+
+    </div>
+  }
+
+  <div class="trajetoria__abas" role="tablist" aria-label="Áreas">
+    @for (a of abas; track a.aba; let i = $index) {
+      <button
+        type="button"
+        role="tab"
+        [class.ativa]="i === ativa()"
+        [attr.aria-selected]="i === ativa()"
+        (click)="ativa.set(i)"
+      >
+        {{ a.aba }}
+      </button>
+    }
+  </div>
+
+</section>
