@@ -1,44 +1,79 @@
-<section id="inicio" class="inicio" [class.inicio--pronto]="pronto()">
+<section id="inicio" class="inicio" [attr.data-fase]="fase()">
 
-  <h1
-    class="inicio__titulo"
-    [style.transform]="'translateY(' + rolagem() * 120 + 'px)'"
-  >
-    <span class="inicio__linha">Explore meu</span>
-    <span class="inicio__linha inicio__linha--apagada">Portfólio</span>
-  </h1>
+  <!-- ponto central (fase 0) -->
+  <span class="inicio__nucleo" aria-hidden="true">●</span>
 
-  <!-- RETRATO EM PRETO E BRANCO -->
-  <div
-    class="inicio__retrato"
-    [style.transform]="'translate(calc(-50% + ' + mx() * 10 + 'px),' + (my() * 6 - rolagem() * 60) + 'px)'"
-  >
-    @if (perfil.foto) {
-      <img [src]="perfil.foto" [alt]="perfil.nome + ' ' + perfil.sobrenome">
-    } @else {
-      <svg viewBox="0 0 400 460" role="img" [attr.aria-label]="perfil.nome + ' ' + perfil.sobrenome">
-        <defs>
-          <linearGradient id="pele" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#1a1a1a"/>
-            <stop offset="0.75" stop-color="#2b2b2b"/>
-            <stop offset="1" stop-color="#ecebe7" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <path fill="url(#pele)" d="M200 40c-58 0-96 44-96 104 0 36 14 66 34 86-6 18-14 30-34 38-58 20-98 52-104 120l-4 72h408l-4-72c-6-68-46-100-104-120-20-8-28-20-34-38 20-20 34-50 34-86 0-60-38-104-96-104z"/>
+  <!-- PORTFÓLIO gigante, atrás da foto -->
+  <p class="inicio__gigante" aria-hidden="true"
+     [style.transform]="'translate(' + mx() * -8 + 'px,' + rolagem() * 90 + 'px)'">Portfólio</p>
+
+  <!-- FOTO -->
+  <div class="inicio__retrato"
+       [style.transform]="'translate(calc(-50% + ' + mx() * 10 + 'px),' + (my() * 6 - rolagem() * 60) + 'px)'">
+    <img [src]="perfil.foto" [alt]="perfil.nome + ' ' + perfil.sobrenome">
+  </div>
+
+  <!-- CARGO -->
+  <p class="inicio__cargo inicio__entra">
+    <b>{{ perfil.cargo }}</b>
+    <span>Web · Mobile · Back-end</span>
+  </p>
+
+  <!-- DISPONÍVEL -->
+  <p class="inicio__status inicio__entra"><i></i> Disponível para novos projetos</p>
+
+  <!-- NOME -->
+  <div class="inicio__nome">
+    <span class="inicio__ola inicio__entra">Olá, eu sou</span>
+    <h1 class="inicio__entra">{{ perfil.nome }} {{ perfil.sobrenome }}<span>.</span></h1>
+    <p class="inicio__texto inicio__entra">
+      Do banco de dados à tela do celular: APIs em Java, web em Angular e apps em React Native.
+    </p>
+    <a href="#projetos" class="inicio__botao inicio__entra">Ver projetos <span aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- NÚMEROS -->
+  <ul class="inicio__numeros">
+    @for (n of numeros; track n.valor; let i = $index) {
+      <li class="inicio__entra" [style.--i]="i">
+        <strong>{{ n.valor }}</strong>
+        <span>{{ n.rotulo }}</span>
+      </li>
+    }
+  </ul>
+
+  <!-- WIREFRAME (os "agentes" desenhando o site) -->
+  <div class="wire" aria-hidden="true">
+    @for (c of caixas; track $index) {
+      <span
+        class="wire__caixa"
+        [class.wire__caixa--cheia]="c.cheia"
+        [class.wire__caixa--guia]="c.w === 0 || c.h === 0"
+        [style.left.%]="c.x" [style.top.%]="c.y"
+        [style.width.%]="c.w" [style.height.%]="c.h"
+        [style.--atraso.s]="c.atraso"
+      >
+        @if (c.w > 0 && c.h > 0) {
+          <i class="alca alca--1"></i><i class="alca alca--2"></i>
+          <i class="alca alca--3"></i><i class="alca alca--4"></i>
+          <small class="wire__medida">{{ medida(c) }}</small>
+        }
+      </span>
+    }
+  </div>
+
+  <!-- CURSORES -->
+  <div class="cursores" aria-hidden="true">
+    @for (p of ponteiros(); track $index) {
+      <svg class="cursor-agente" viewBox="0 0 16 20"
+           [style.left.%]="p.x" [style.top.%]="p.y"
+           [style.transition-delay.s]="p.atraso"
+           [style.rotate.deg]="p.giro">
+        <path d="M1 1 L1 16 L5 12 L8 19 L11 18 L8 11 L14 11 Z"/>
       </svg>
     }
   </div>
 
-  <!-- TEXTOS DOS CANTOS -->
-  <p class="inicio__canto inicio__canto--esq">
-    <span>{{ perfil.cargo }}</span>
-  </p>
-
-  <div class="inicio__canto inicio__canto--dir">
-    <p class="digitando" [attr.aria-label]="textoCompleto">
-      <span aria-hidden="true">{{ digitado() }}</span><i class="cursor-texto" aria-hidden="true">_</i>
-    </p>
-    <a href="#sobre" [class.visivel]="terminouDigitar()">Rolar ↓</a>
-  </div>
+  <a href="#sobre" class="inicio__rolar inicio__entra">Rolar ↓</a>
 
 </section>

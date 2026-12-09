@@ -3,29 +3,60 @@
   <div class="sobre__fixo">
 
     <canvas class="sobre__tela" #tela aria-hidden="true"></canvas>
+    <div class="sobre__sombra" [style.opacity]="escurecer()"></div>
 
-    <div
-      class="sobre__card"
-      [style.clip-path]="recorte()"
-    >
-      <h2
-        class="sobre__titulo"
-        [style.opacity]="1 - textoVisivel()"
-      >
-        Sobre<br>mim
-      </h2>
+    <!-- PAINEL (abre a partir de uma janelinha) -->
+    <div class="sobre__card" [style.clip-path]="recorte()">
 
-      <div
-        class="sobre__texto"
-        [style.opacity]="textoVisivel()"
-        [style.transform]="'translateY(' + (1 - textoVisivel()) * 30 + 'px)'"
-      >
-        <p class="rotulo"><b>( 01 )</b> Quem sou eu</p>
-        @for (paragrafo of perfil.sobre; track $index) {
-          <p>{{ paragrafo }}</p>
-        }
+      <!-- cena de luz -->
+      <div class="cena" aria-hidden="true" [style.transform]="'translateY(' + (-subida() * 28) + 'vh)'">
+        <div class="cena__brilho"></div>
+        <div class="cena__poeira"></div>
+        <!-- terminal digitando, iluminado pelo feixe -->
+        <div class="terminal">
+          <div class="terminal__barra"><i></i><i></i><i></i><span>jadi@portfolio: ~</span></div>
+          <div class="terminal__corpo">
+            @for (l of linhas(); track $index; let ultima = $last) {
+              <span class="linha" [class.cmd]="l.startsWith('$')">{{ l }}@if (ultima) {<b class="terminal__cursor">▋</b>}</span>
+            } @empty {
+              <span class="linha"><b class="terminal__cursor">▋</b></span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- escurece a cena para o texto ficar legível -->
+      <div class="painel__veu" [style.opacity]="topo() * 0.35 + subida() * 0.45"></div>
+
+      <!-- topo do painel -->
+      <div class="painel__topo" [style.opacity]="topo() * (1 - subida())">
+        <h2>Transformo ideias em experiências digitais rápidas e marcantes</h2>
+        <span>Baseada em SP · Disponível</span>
+      </div>
+
+      <!-- bloco de baixo (entra subindo) -->
+      <div class="painel__baixo"
+           [style.opacity]="subida()"
+           [style.transform]="'translateY(' + (1 - subida()) * 18 + 'vh)'">
+        <div class="painel__meta">
+          <b>( 01 ) Sobre mim</b>
+          <span>Fullstack · Java · Angular · React Native</span>
+        </div>
+        <div class="painel__corpo">
+          <p class="painel__texto">{{ perfil.sobre[0] }} {{ perfil.sobre[2] }}</p>
+          <div class="painel__botoes">
+            <a href="#contato" class="botao botao--cheio">Vamos conversar</a>
+            <a href="#servicos" class="botao">Serviços</a>
+          </div>
+        </div>
       </div>
     </div>
+
+    <!-- título gigante na frente da janelinha -->
+    <h2 class="sobre__titulo" aria-label="Sobre mim"
+        [style.transform]="titulo()" [style.opacity]="tituloOpacidade()">
+      Sobre mim
+    </h2>
 
   </div>
 

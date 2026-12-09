@@ -1,47 +1,62 @@
-<section id="trajetoria" class="trajetoria">
+<section
+  id="trajetoria"
+  class="trajetoria"
+  [style.height.vh]="totalPaineis * 100"
+  [style.--tremor]="tremor()"
+>
+  <div class="trajetoria__fixa">
 
-  <p class="rotulo trajetoria__topo"><b>( 02 )</b> Trajetória / experiência</p>
+    <p class="rotulo trajetoria__topo"><b>( 02 )</b> Trajetória / experiência</p>
 
-  @for (t of [atual()]; track t.aba) {
-
-    <!-- PALAVRAS VAZADAS AO FUNDO -->
-    <div class="trajetoria__fundo" aria-hidden="true">
-      <span>{{ t.fundo[0] }}</span>
-      <span>{{ t.fundo[1] }}</span>
+    <!-- texto gigante desfocado, correndo mais devagar -->
+    <div
+      class="trajetoria__fundo"
+      aria-hidden="true"
+      [style.transform]="'translateX(' + (deslocamento() * 0.35) + 'vw)'"
+    >
+      <span>{{ fundo }}</span>
+      <span class="trajetoria__fundo-ano">2023 — 2026 · AUTODIDATA · FREELANCER</span>
     </div>
 
-    <div class="trajetoria__conteudo">
+    <!-- faixa horizontal -->
+    <div class="trajetoria__faixa" [style.transform]="'translateX(' + deslocamento() + 'vw)'">
 
-      <h2 class="glitch" [attr.data-texto]="t.titulo[0] + ' ' + t.titulo[1]">
-        {{ t.titulo[0] }}<br>{{ t.titulo[1] }}
-      </h2>
+      <article class="painel painel--abertura" [class.ativo]="ativo() === 0">
+        <small class="painel__meta">Origem &amp; fundamentos</small>
+        <h2 class="glitch" data-texto="Onde já estive">Onde<br>já estive</h2>
+        <p class="painel__texto">Minha trajetória profissional por diferentes áreas e experiências.</p>
+      </article>
 
-      <p class="trajetoria__texto">{{ t.texto }}</p>
+      @for (t of abas; track t.aba; let i = $index) {
+        <article
+          class="painel"
+          [class.ativo]="ativo() === i + 1"
+          [style.--d]="distancia(i + 1)"
+        >
+          <small class="painel__meta">{{ (i + 1).toString().padStart(2, '0') }} · {{ t.aba }}</small>
 
-      <dl class="trajetoria__itens">
-        @for (item of t.itens; track item.rotulo) {
-          <div>
-            <dt>{{ item.rotulo }}</dt>
-            <dd>{{ item.valor }}</dd>
-          </div>
-        }
-      </dl>
+          <h2 class="glitch" [attr.data-texto]="t.titulo[0] + ' ' + t.titulo[1]">
+            {{ t.titulo[0] }}<br>{{ t.titulo[1] }}
+          </h2>
 
+          <p class="painel__texto">{{ t.texto }}</p>
+
+          <dl class="painel__itens">
+            @for (item of t.itens; track item.rotulo) {
+              <div>
+                <dt>{{ item.rotulo }}</dt>
+                <dd>{{ item.valor }}</dd>
+              </div>
+            }
+          </dl>
+        </article>
+      }
     </div>
-  }
 
-  <div class="trajetoria__abas" role="tablist" aria-label="Áreas">
-    @for (a of abas; track a.aba; let i = $index) {
-      <button
-        type="button"
-        role="tab"
-        [class.ativa]="i === ativa()"
-        [attr.aria-selected]="i === ativa()"
-        (click)="ativa.set(i)"
-      >
-        {{ a.aba }}
-      </button>
-    }
+    <!-- progresso -->
+    <div class="trajetoria__barra" aria-hidden="true">
+      <span [style.transform]="'scaleX(' + progresso() + ')'"></span>
+    </div>
+
   </div>
-
 </section>

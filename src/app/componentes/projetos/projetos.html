@@ -1,90 +1,74 @@
 <section id="projetos" class="projetos secao-clara">
 
-  <!-- PALCO 3D -->
-  <div
-    class="palco"
-    tabindex="0"
-    role="region"
-    aria-roledescription="carrossel"
-    aria-label="Projetos. Use as setas do teclado para navegar."
-    (pointerdown)="comecar($event)"
-    (pointermove)="mover($event)"
-    (pointerup)="soltar()"
-    (pointercancel)="soltar()"
-    (pointerleave)="soltar()"
-  >
-    @for (projeto of projetos; track projeto.id; let i = $index) {
+  <!-- trilho alto: enquanto rola por ele, a faixa fica presa e corre -->
+  <div class="projetos__trilho" [style.height.vh]="100 + projetos.length * 70">
+    <div class="projetos__fixa" [style.--tremor]="tremor()">
 
-      <button
-        type="button"
-        class="card"
-        [class.card--ativo]="i === ativo()"
-        [class.card--notebook]="projeto.notebook || projeto.celulares?.length"
-        [style]="estilo(i)"
-        [style.--cor]="projeto.cor"
-        [attr.aria-label]="projeto.nome"
-        [attr.aria-current]="i === ativo()"
-        (click)="escolher(i)"
+      <p class="projetos__destaque" [style.opacity]="1 - entrada() * 0.6">Projetos em destaque</p>
+
+      <div
+        class="palco"
+        tabindex="0"
+        role="region"
+        aria-roledescription="carrossel"
+        aria-label="Projetos. Role a página ou use as setas do teclado."
+        [style.height.px]="altura()"
+        [style.--w.px]="largura()"
+        [style.--fw.px]="largura() / fatiasIdx.length"
+        (pointerdown)="comecar($event)"
+        (pointermove)="mover($event)"
+        (pointerup)="soltar()"
+        (pointercancel)="soltar()"
+        (pointerleave)="soltar()"
       >
-        @if (projeto.celulares?.length) {
-          <!-- um celular com as telas do app passando, como um gif -->
-          <span class="celulares" aria-hidden="true">
-            <span class="celular" [style.--total]="projeto.celulares!.length">
-              <span class="celular__visor">
-                @for (tela of projeto.celulares; track tela; let c = $index) {
-                  <img class="celular__tela" [src]="tela" alt="" draggable="false" [style.--i]="c">
-                }
-              </span>
-            </span>
-          </span>
-        } @else if (projeto.notebook && projeto.imagem) {
-          <span class="notebook" aria-hidden="true">
-            <span class="notebook__tela">
-              @if (projeto.telas?.length) {
-                <span class="notebook__visor" [style.--total]="projeto.telas!.length">
-                  @for (tela of projeto.telas; track tela; let t = $index) {
-                    <img class="notebook__pagina" [src]="tela" alt="" draggable="false" [style.--i]="t">
-                  }
+        <div class="palco__mundo" [style.transform]="'scale(' + escalaEntrada() + ')'">
+          @for (vaga of vagas(); track vaga.chave) {
+            <button
+              type="button"
+              class="card"
+              [attr.aria-label]="vaga.projeto.nome"
+              [attr.aria-hidden]="vaga.indice !== ativo()"
+              [attr.tabindex]="-1"
+              (click)="escolher(vaga.chave)"
+            >
+              @for (f of vaga.fatias; track $index) {
+                <span class="fatia" [style.transform]="f.transform" [style.opacity]="f.opacity">
+                  <span class="fatia__conteudo" [style.transform]="'translateX(' + f.conteudo + 'px)'"
+                        [style.background]="vaga.projeto.cor">
+                    <ng-container [ngTemplateOutlet]="conteudo" [ngTemplateOutletContext]="{ $implicit: vaga.projeto }" />
+                  </span>
                 </span>
-              } @else {
-                <img [src]="projeto.imagem" alt="" draggable="false">
               }
-              @if (projeto.imagemAlternativa) {
-                <img class="notebook__alternativa" [src]="projeto.imagemAlternativa" alt="" draggable="false">
-                <span class="notebook__tema"></span>
-              }
-            </span>
-            <span class="notebook__base"></span>
-          </span>
-        } @else if (projeto.imagem) {
-          <img [src]="projeto.imagem" [alt]="''" draggable="false">
-        } @else {
-          <span class="card__tipografia" aria-hidden="true">{{ projeto.nome }}</span>
-        }
+            </button>
+          }
+        </div>
+      </div>
 
-        <span class="card__legenda">
-          <small>{{ projeto.tipo }}</small>
-          {{ projeto.nome }}
+      <!-- legenda pequena embaixo do card do centro -->
+      <div class="legenda" aria-live="polite" [style.opacity]="entrada()">
+        <strong>{{ atual().nome }}</strong>
+        <span>{{ atual().tipo }}</span>
+        <span class="legenda__pontos" aria-hidden="true">
+          @for (p of projetos; track p.id; let i = $index) {
+            <i [class.ativo]="i === ativo()"></i>
+          }
         </span>
-      </button>
+      </div>
 
-    }
-  </div>
+      <div class="projetos__rodape">
+        <h2 class="projetos__titulo">Projetos</h2>
+        <div class="projetos__setas">
+          <button type="button" aria-label="Projeto anterior" (click)="ir(-1)">←</button>
+          <span>{{ (ativo() + 1).toString().padStart(2, '0') }} / {{ projetos.length.toString().padStart(2, '0') }}</span>
+          <button type="button" aria-label="Próximo projeto" (click)="ir(1)">→</button>
+        </div>
+      </div>
 
-  <div class="container projetos__barra">
-    <h2 class="projetos__titulo">Projetos</h2>
-
-    <div class="projetos__setas">
-      <button type="button" aria-label="Projeto anterior" (click)="ir(-1)">←</button>
-      <span>{{ ativo() + 1 | number:'2.0-0' }} / {{ projetos.length | number:'2.0-0' }}</span>
-      <button type="button" aria-label="Próximo projeto" (click)="ir(1)">→</button>
     </div>
   </div>
 
-
   <!-- DETALHE DO PROJETO ATIVO -->
   @for (p of [atual()]; track p.id) {
-
     <article class="container detalhe" aria-live="polite">
 
       <div class="detalhe__cabeca">
@@ -119,9 +103,40 @@
           </a>
         }
       </div>
-
     </article>
-
   }
 
 </section>
+
+<!-- conteúdo de um card (repetido em cada tira) -->
+<ng-template #conteudo let-projeto>
+  @if (projeto.celulares?.length) {
+    <span class="faixa-app">
+      @for (tela of projeto.celulares; track tela) {
+        <img [src]="tela" alt="" draggable="false">
+      }
+    </span>
+  } @else if (projeto.telas?.length || projeto.imagem) {
+    <!-- site dentro da tela de um notebook -->
+    <span class="nb">
+      <span class="nb__tela">
+        @if (projeto.telas?.length) {
+          <span class="visor" [style.--total]="projeto.telas.length">
+            @for (tela of projeto.telas; track tela; let t = $index) {
+              <img class="pagina" [src]="tela" alt="" draggable="false" [style.--i]="t">
+            }
+          </span>
+        } @else {
+          <img class="print" [src]="projeto.imagem" alt="" draggable="false">
+          @if (projeto.imagemAlternativa) {
+            <img class="print print--alternativa" [src]="projeto.imagemAlternativa" alt="" draggable="false">
+            <span class="tema-linha"></span>
+          }
+        }
+      </span>
+      <span class="nb__base"></span>
+    </span>
+  } @else {
+    <span class="card__tipografia">{{ projeto.nome }}</span>
+  }
+</ng-template>

@@ -1,7 +1,7 @@
 .sobre {
   position: relative;
 
-  height: 280vh;
+  height: 260vh;
 
   background: #0d0d0d;
 }
@@ -26,47 +26,440 @@
   height: 100%;
 }
 
+.sobre__sombra {
+  position: absolute;
+  inset: 0;
+
+  background: #070707;
+}
+
 .sobre__card {
-  position: relative;
-
-  width: 100vw;
-  height: 100vh;
-
-  display: grid;
-  place-items: center;
+  position: absolute;
+  inset: 0;
 
   overflow: hidden;
 
-  background: linear-gradient(160deg, #2a2a2a 0%, #0b0b0b 60%);
+  background: #050505;
 
   will-change: clip-path;
 }
 
+/* "SOBRE MIM" gigante na frente da janela */
 .sobre__titulo {
   position: absolute;
+  top: 62%;
+  left: 0;
+  right: 0;
+  z-index: 3;
+
+  color: #f2f2f2;
 
   font-family: var(--fonte-display);
-  font-size: clamp(2.6rem, 6.4vw, 7rem);
-  font-weight: 800;
+  font-size: clamp(3rem, 11vw, 11rem);
+  font-weight: 900;
   line-height: 0.85;
   letter-spacing: -0.05em;
   text-align: center;
   text-transform: uppercase;
+  white-space: nowrap;
 
-  color: #f2f2f2;
+  pointer-events: none;
 }
 
-.sobre__texto {
-  width: min(760px, 100% - 48px);
+/* TOPO DO PAINEL */
+.painel__topo {
+  position: absolute;
+  top: calc(6vh + 32px);
+  left: calc(4vw + 32px);
+  right: calc(4vw + 32px);
+  z-index: 2;
 
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.painel__topo h2 {
+  max-width: 30ch;
+
+  font-family: var(--fonte-display);
+  font-size: clamp(1.15rem, 2vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.painel__topo span {
+  color: #d6d6d6;
+
+  font-family: var(--fonte-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* BLOCO DE BAIXO */
+.painel__baixo {
+  position: absolute;
+  left: calc(4vw + 32px);
+  right: calc(4vw + 32px);
+  bottom: calc(6vh + 32px);
+  z-index: 2;
+}
+
+.painel__stack {
   display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
 
-  gap: 18px;
+  margin-bottom: 28px;
+  padding-bottom: 24px;
 
-  font-size: clamp(1.05rem, 1.8vw, 1.4rem);
-  line-height: 1.6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
 
-.sobre__texto p + p + p {
-  color: var(--cinza);
+.painel__stack dt {
+  margin-bottom: 10px;
+
+  color: #9a9a9a;
+
+  font-family: var(--fonte-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.painel__stack dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.painel__stack span {
+  padding: 5px 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.04);
+
+  font-size: 0.74rem;
+  white-space: nowrap;
+
+  transition: background 0.3s, color 0.3s;
+}
+
+.painel__stack span:hover {
+  background: #f2f2f2;
+  color: #070707;
+}
+
+@media (max-width: 760px) {
+  .painel__stack {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.painel__meta {
+  display: flex;
+  gap: 40px;
+
+  margin-bottom: 12px;
+
+  font-family: var(--fonte-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.painel__meta span {
+  color: #9a9a9a;
+}
+
+.painel__corpo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+}
+
+.painel__texto {
+  max-width: 46ch;
+
+  color: #fff;
+
+  font-family: var(--fonte-display);
+  font-size: clamp(1.05rem, 1.75vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.painel__botoes {
+  display: flex;
+  gap: 10px;
+}
+
+.botao {
+  padding: 11px 22px;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  transition: background 0.3s, color 0.3s;
+}
+
+.botao--cheio,
+.botao:hover {
+  background: #f2f2f2;
+  color: #070707;
+}
+
+@media (max-width: 760px) {
+  .painel__topo {
+    flex-direction: column;
+  }
+  .painel__corpo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .painel__meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+}
+
+/* CENA DE LUZ DENTRO DO CARD */
+
+.cena {
+  position: absolute;
+  inset: 0;
+
+  background: #050505;
+
+  pointer-events: none;
+}
+
+.cena__feixe {
+  position: absolute;
+  top: -15%;
+  left: 60%;
+
+  width: 34vmax;
+  height: 125%;
+
+  /* feixe estreito vindo de cima à direita, descendo para a figura */
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.28) 50%, rgba(255, 255, 255, 0.04) 85%, transparent);
+  clip-path: polygon(44% 0, 56% 0, 92% 100%, 8% 100%);
+  filter: blur(16px);
+
+  transform: translateX(-50%) rotate(30deg);
+  transform-origin: top center;
+
+  animation: oscilar 9s ease-in-out infinite alternate;
+}
+
+.cena__poeira {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 60% 50%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 40% 70%, #fff 50%, transparent),
+    radial-gradient(1.5px 1.5px at 55% 20%, #fff 50%, transparent),
+    radial-gradient(1px 1px at 70% 80%, #fff 50%, transparent);
+  opacity: 0.5;
+
+  animation: poeira 14s linear infinite;
+}
+
+
+@keyframes oscilar {
+  to { transform: translateX(-50%) rotate(26deg); }
+}
+
+
+@keyframes poeira {
+  to { transform: translateY(-60px); }
+}
+
+/* véu escuro + degradês atrás dos textos */
+.painel__veu {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, transparent 30%, transparent 55%, rgba(0, 0, 0, 0.92) 100%),
+    #000;
+  background-blend-mode: normal;
+
+  pointer-events: none;
+}
+
+.painel__topo,
+.painel__baixo {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8);
+}
+
+/* raios finos dentro do feixe */
+.cena__raios {
+  position: absolute;
+  top: -15%;
+  left: 60%;
+
+  width: 34vmax;
+  height: 125%;
+
+  background: repeating-linear-gradient(90deg,
+    transparent 0 18px,
+    rgba(255, 255, 255, 0.09) 18px 20px,
+    transparent 20px 44px);
+  clip-path: polygon(44% 0, 56% 0, 92% 100%, 8% 100%);
+  filter: blur(3px);
+  mix-blend-mode: screen;
+
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+
+  transform: translateX(-50%) rotate(30deg);
+  transform-origin: top center;
+
+  animation: oscilar 9s ease-in-out infinite alternate;
+}
+
+
+/* círculo de luz no chão */
+.cena__chao {
+  position: absolute;
+  bottom: -6%;
+  left: 36%;
+
+  width: 46vmax;
+  height: 18vmax;
+
+  translate: -50% 0;
+
+  border-radius: 50%;
+
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.22), transparent);
+  filter: blur(10px);
+}
+
+
+/* terminal na luz */
+.cena__brilho {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: 70vmax;
+  height: 70vmax;
+
+  translate: -50% -50%;
+
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.terminal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  width: min(460px, 70vw);
+
+  translate: -50% -50%;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+
+  background: rgba(10, 10, 10, 0.82);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 0 60px rgba(255, 255, 255, 0.18),
+    0 30px 60px rgba(0, 0, 0, 0.6);
+
+  backdrop-filter: blur(4px);
+
+  animation: flutuar 7s ease-in-out infinite;
+}
+
+.terminal__barra {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 9px 12px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.terminal__barra i {
+  width: 9px;
+  height: 9px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.terminal__barra span {
+  margin-left: auto;
+  margin-right: auto;
+
+  color: #9a9a9a;
+
+  font-family: var(--fonte-mono);
+  font-size: 0.66rem;
+}
+
+.terminal__corpo {
+  min-height: 9.5em;
+  margin: 0;
+  padding: 14px 16px 16px;
+
+  color: #bdbdbd;
+
+  font-family: var(--fonte-mono);
+  font-size: clamp(0.72rem, 0.95vw, 0.88rem);
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.terminal__corpo .linha {
+  display: block;
+}
+
+.terminal__corpo .cmd {
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.terminal__cursor {
+  color: #fff;
+  font-weight: 400;
+
+  animation: piscar-cursor 1s steps(1) infinite;
+}
+
+@keyframes piscar-cursor {
+  50% { opacity: 0; }
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
 }

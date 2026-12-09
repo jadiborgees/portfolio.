@@ -2,26 +2,57 @@
   --linha: rgba(0, 0, 0, 0.12);
   --cinza: #6b6b6b;
 
-  padding: 120px 0 120px;
+  padding-bottom: 120px;
+}
+
+.projetos__trilho {
+  position: relative;
+}
+
+.projetos__fixa {
+  position: sticky;
+  top: 0;
+
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 
   overflow: hidden;
 }
 
-/* PAREDE CURVA */
+.projetos__destaque {
+  position: absolute;
+  top: 70px;
+  left: clamp(20px, 4.5vw, 80px);
+
+  font-family: var(--fonte-display);
+  font-size: clamp(1.4rem, 2.6vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+/* FAIXA DOBRADA */
 
 .palco {
   position: relative;
 
-  height: clamp(300px, 36vw, 460px);
+  width: 100%;
 
-  perspective: 1100px;
+  perspective: 1400px;
   perspective-origin: 50% 50%;
-  transform-style: preserve-3d;
 
   touch-action: pan-y;
   user-select: none;
+  cursor: grab;
 
   outline: none;
+}
+
+.palco:active {
+  cursor: grabbing;
 }
 
 .palco:focus-visible {
@@ -29,42 +60,182 @@
   outline-offset: -8px;
 }
 
+.palco__mundo {
+  position: absolute;
+  inset: 0;
+
+  transform-style: preserve-3d;
+}
+
+.projetos__rodape {
+  position: absolute;
+  left: clamp(20px, 4.5vw, 80px);
+  right: clamp(20px, 4.5vw, 80px);
+  bottom: 36px;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.projetos__rodape .projetos__titulo {
+  font-size: clamp(1rem, 1.4vw, 1.3rem) !important;
+  letter-spacing: 0 !important;
+}
+
 .card {
   position: absolute;
+  inset: 0;
 
+  padding: 0;
+  border: 0;
+
+  background: none;
+
+  transform-style: preserve-3d;
+}
+
+.fatia {
+  position: absolute;
   left: 50%;
   top: 0;
 
-  width: clamp(220px, 27vw, 420px);
+  width: calc(var(--fw) + 0.6px);
   height: 100%;
-  margin-left: calc(clamp(220px, 27vw, 420px) / -2);
 
   overflow: hidden;
 
-  background: var(--cor);
-
-  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.18);
-
   backface-visibility: hidden;
-
-  transition: opacity 0.4s;
-
   will-change: transform;
+
+  /* aberração de cor quando a faixa corre rápido */
+  filter:
+    drop-shadow(calc(var(--tremor, 0) * 5px) 0 0 rgba(255, 0, 60, calc(var(--tremor, 0) * 0.55)))
+    drop-shadow(calc(var(--tremor, 0) * -5px) 0 0 rgba(0, 200, 255, calc(var(--tremor, 0) * 0.55)));
+}
+
+.fatia__conteudo {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  display: block;
+
+  width: var(--w);
+  height: 100%;
+
+  background: #111;
 }
 
 .card img {
+  pointer-events: none;
+}
+
+.print {
+  position: absolute;
+  inset: 0;
+
   width: 100%;
   height: 100%;
 
   object-fit: cover;
-
-  pointer-events: none;
-
-  transition: transform 1.2s var(--ease);
+  object-position: top center;
 }
 
-.card--ativo:hover img {
-  transform: scale(1.05);
+/* tema claro <-> escuro passando (petvitaliz web) */
+.print--alternativa {
+  clip-path: inset(0 100% 0 0);
+  animation: tema-escuro 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.tema-linha {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 2px;
+
+  background: #fff;
+  box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.7);
+
+  opacity: 0;
+
+  animation: tema-linha 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes tema-escuro {
+  0%, 30% { clip-path: inset(0 100% 0 0); }
+  45%, 80% { clip-path: inset(0 0 0 0); }
+  95%, 100% { clip-path: inset(0 0 0 100%); }
+}
+
+@keyframes tema-linha {
+  0%, 30% { left: 0; opacity: 0; }
+  31% { opacity: 1; }
+  45% { left: 100%; opacity: 1; }
+  46%, 80% { opacity: 0; left: 0; }
+  81% { opacity: 1; }
+  95% { left: 100%; opacity: 1; }
+  96%, 100% { opacity: 0; }
+}
+
+/* várias telas passando (elegance) */
+.visor {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.pagina {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: top center;
+
+  opacity: 0;
+
+  animation: trocar-pagina calc(var(--total) * 3s) ease-in-out infinite;
+  animation-delay: calc(var(--i) * 3s);
+}
+
+@keyframes trocar-pagina {
+  0% { opacity: 1; transform: translateX(100%); z-index: 2; }
+  6% { transform: translateX(0); }
+  25% { opacity: 1; transform: translateX(0); z-index: 2; }
+  26% { z-index: 1; }
+  31% { opacity: 1; transform: translateX(-25%); z-index: 1; }
+  32%, 100% { opacity: 0; transform: translateX(-25%); }
+}
+
+/* app: telas lado a lado */
+.faixa-app {
+  position: absolute;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3%;
+
+  padding: 7% 5%;
+
+  background: linear-gradient(135deg, #1e3a8a, #0b1a45);
+}
+
+.faixa-app img {
+  height: 100%;
+  aspect-ratio: 9 / 19.5;
+
+  object-fit: cover;
+  object-position: top;
+
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
 .card__tipografia {
@@ -87,36 +258,57 @@
   text-transform: uppercase;
 }
 
-.card__legenda {
-  position: absolute;
-  inset: auto 0 0;
+/* LEGENDA PEQUENA (embaixo do card do centro) */
+
+.legenda {
+  margin-top: 22px;
 
   display: flex;
   flex-direction: column;
+  align-items: center;
+  gap: 4px;
 
-  padding: 60px 20px 18px;
+  text-align: center;
+}
 
-  background: linear-gradient(0deg, rgba(0, 0, 0, 0.8), transparent);
-  color: #fff;
-
+.legenda strong {
   font-family: var(--fonte-display);
-  font-size: 1.3rem;
-  font-weight: 800;
-  text-align: left;
+  font-size: 0.85rem;
+  font-weight: 700;
   text-transform: uppercase;
 }
 
-.card__legenda small {
-  opacity: 0.7;
-
+.legenda span {
+  color: var(--cinza);
   font-family: var(--fonte-mono);
   font-size: 0.66rem;
-  font-weight: 400;
+  text-transform: uppercase;
 }
 
-/* BARRA: "PROJETOS" + SETAS */
+.legenda__pontos {
+  display: flex;
+  gap: 5px;
+  margin-top: 6px;
+}
 
-.projetos__barra {
+.legenda__pontos i {
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: rgba(0, 0, 0, 0.2);
+
+  transition: background 0.3s, width 0.3s;
+}
+
+.legenda__pontos i.ativo {
+  width: 14px;
+  border-radius: 3px;
+  background: #000;
+}
+
+.projetos__barra-antiga {
   margin-top: 48px;
 
   display: flex;
@@ -280,14 +472,6 @@
     padding: 90px 0;
   }
 
-  .palco {
-    height: 340px;
-  }
-
-  .card {
-    width: 66vw;
-    margin-left: -33vw;
-  }
 
   .detalhe {
     grid-template-columns: 1fr;
@@ -298,288 +482,80 @@
   }
 }
 
-/* prints de site: mostra o topo da página com o título */
-.card img[src*="-site"] {
-  object-position: 18% top;
-}
 
-
-/* ========================================
-   NOTEBOOK COM O SITE NA TELA
-======================================== */
-
-.card--notebook {
-  background:
-    radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--cor) 55%, #fff) 0%, var(--cor) 70%);
-}
-
-.notebook {
+/* NOTEBOOK (o site aparece na tela) */
+.nb {
   position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 8%;
+  bottom: 15%;
 
-  left: 50%;
-  top: 42%;
-
-  width: 104%;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  transform: translate(-50%, -50%);
-
-  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
+  display: block;
 }
 
-/* tampa com a tela */
-.notebook__tela {
-  position: relative;
+.nb__tela {
+  position: absolute;
+  inset: 0;
 
-  width: 84%;
-  aspect-ratio: 16 / 10;
+  display: block;
 
-  padding: 3.2% 3.2% 4%;
+  overflow: hidden;
 
-  border-radius: 10px 10px 0 0;
+  border: clamp(4px, 0.7vw, 9px) solid #0c0c0c;
+  border-bottom-width: clamp(6px, 1vw, 12px);
+  border-radius: clamp(6px, 0.9vw, 12px) clamp(6px, 0.9vw, 12px) 3px 3px;
 
-  background: #1b1b1d;
-
-  box-shadow: inset 0 0 0 1px #3a3a3e;
+  background: #0c0c0c;
+  box-shadow: 0 0 0 1px #2a2a2a;
 }
 
 /* câmera */
-.notebook__tela::before {
-  content: '';
+.nb__tela::before {
+  content: "";
 
   position: absolute;
-
+  top: -6px;
   left: 50%;
-  top: 1.2%;
+  z-index: 3;
 
-  width: 5px;
-  height: 5px;
-
-  margin-left: -2.5px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
 
   border-radius: 50%;
 
-  background: #3d3d42;
+  background: #333;
 }
 
-.notebook__tela img {
-  width: 100%;
-  height: 100%;
+.nb__base {
+  position: absolute;
+  left: -9%;
+  right: -9%;
+  bottom: -5%;
 
-  border-radius: 2px;
+  display: block;
 
-  object-fit: cover;
-  object-position: top center;
-}
-
-/* base do teclado */
-.notebook__base {
-  position: relative;
-
-  width: 100%;
-  height: 10px;
+  height: 5%;
 
   border-radius: 0 0 14px 14px;
 
-  background: linear-gradient(180deg, #d9d9dc, #a7a7ac);
+  background: linear-gradient(180deg, #e6e6e6, #a9a9a9);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
 }
 
-.notebook__base::before {
-  content: '';
+.nb__base::before {
+  content: "";
 
   position: absolute;
-
-  left: 50%;
   top: 0;
+  left: 50%;
 
-  width: 16%;
-  height: 4px;
-
-  transform: translateX(-50%);
+  width: 14%;
+  height: 45%;
+  margin-left: -7%;
 
   border-radius: 0 0 6px 6px;
 
-  background: #8d8d92;
-}
-
-.card--ativo:hover .notebook__tela img {
-  transform: none;
-}
-
-
-/* ========================================
-   CELULAR RETO COM AS TELAS DO APP
-   (troca de página: a próxima tela entra por cima da anterior)
-======================================== */
-
-.celulares {
-  position: absolute;
-  inset: 0 0 16%;
-
-  display: grid;
-  place-items: center;
-}
-
-.celular {
-  position: relative;
-
-  width: 40%;
-  aspect-ratio: 9 / 19.5;
-
-  padding: 6px;
-
-  border-radius: 26px;
-
-  background: #111;
-
-  box-shadow:
-    inset 0 0 0 1.5px #3a3a3e,
-    0 24px 44px rgba(0, 0, 0, 0.45);
-}
-
-.celular__visor {
-  position: relative;
-
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  overflow: hidden;
-
-  border-radius: 20px;
-
-  background: #f4f6fb;
-}
-
-.card .celular__tela {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-  object-position: top;
-
-  opacity: 0;
-
-  animation: trocar-pagina calc(var(--total) * 2.8s) ease-in-out infinite;
-  animation-delay: calc(var(--i) * 2.8s);
-}
-
-/* cada tela: entra deslizando da direita (como navegar para outra página),
-   fica parada e some quando a próxima chega por cima */
-@keyframes trocar-pagina {
-  0% { opacity: 1; transform: translateX(100%); z-index: 2; }
-  6% { transform: translateX(0); }
-  20% { opacity: 1; transform: translateX(0); z-index: 2; }
-  21% { z-index: 1; }
-  26% { opacity: 1; transform: translateX(-25%); z-index: 1; }
-  27%, 100% { opacity: 0; transform: translateX(-25%); }
-}
-
-/* ========================================
-   TEMA CLARO <-> ESCURO (troca em loop, como um gif)
-======================================== */
-
-.notebook__tela {
-  overflow: hidden;
-}
-
-.notebook__alternativa {
-  position: absolute;
-
-  left: 3.2%;
-  top: 3.2%;
-
-  width: 93.6% !important;
-  height: 92.8% !important;
-
-  clip-path: inset(0 100% 0 0);
-
-  animation: tema-escuro 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-/* linha de luz que passa junto com a troca */
-.notebook__tema {
-  position: absolute;
-
-  top: 3.2%;
-  bottom: 4%;
-  left: 3.2%;
-
-  width: 2px;
-
-  background: #fff;
-  box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.7);
-
-  opacity: 0;
-
-  animation: tema-linha 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-}
-
-@keyframes tema-escuro {
-  0%, 30% { clip-path: inset(0 100% 0 0); }
-  45%, 80% { clip-path: inset(0 0 0 0); }
-  95%, 100% { clip-path: inset(0 0 0 100%); }
-}
-
-@keyframes tema-linha {
-  0%, 30% { left: 3.2%; opacity: 0; }
-  31% { opacity: 1; }
-  45% { left: 96.8%; opacity: 1; }
-  46%, 80% { opacity: 0; left: 3.2%; }
-  81% { opacity: 1; }
-  95% { left: 96.8%; opacity: 1; }
-  96%, 100% { opacity: 0; }
-}
-
-
-/* ========================================
-   VÁRIAS TELAS PASSANDO NO NOTEBOOK
-======================================== */
-
-.notebook__visor {
-  position: relative;
-
-  display: block;
-
-  width: 100%;
-  height: 100%;
-
-  overflow: hidden;
-
-  border-radius: 2px;
-
-  background: #0d0d0d;
-}
-
-.card .notebook__pagina {
-  position: absolute;
-  inset: 0;
-
-  width: 100%;
-  height: 100%;
-
-  object-fit: cover;
-  object-position: top center;
-
-  opacity: 0;
-
-  animation: trocar-pagina-4 calc(var(--total) * 3s) ease-in-out infinite;
-  animation-delay: calc(var(--i) * 3s);
-}
-
-/* versão para 4 telas (cada uma ocupa 25% do ciclo) */
-@keyframes trocar-pagina-4 {
-  0% { opacity: 1; transform: translateX(100%); z-index: 2; }
-  6% { transform: translateX(0); }
-  25% { opacity: 1; transform: translateX(0); z-index: 2; }
-  26% { z-index: 1; }
-  31% { opacity: 1; transform: translateX(-25%); z-index: 1; }
-  32%, 100% { opacity: 0; transform: translateX(-25%); }
+  background: #8d8d8d;
 }

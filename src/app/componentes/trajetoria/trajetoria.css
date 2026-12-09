@@ -1,82 +1,161 @@
 .trajetoria {
+  --tremor: 0;
+
   position: relative;
 
-  min-height: 100vh;
+  background: #0e0e0e;
+  color: #f2f2f2;
+}
 
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+.trajetoria__fixa {
+  position: sticky;
+  top: 0;
 
-  padding: 110px 6vw 40px;
+  height: 100vh;
 
   overflow: hidden;
-
-  background: #0a0a0a;
 }
 
 .trajetoria__topo {
   position: absolute;
+  top: 60px;
+  left: clamp(20px, 4.5vw, 80px);
+  z-index: 3;
 
-  top: 84px;
-  left: 6vw;
+  color: #8a8a8a;
 }
+
+.trajetoria__topo b {
+  color: #fff;
+}
+
+/* TEXTO GIGANTE DO FUNDO */
 
 .trajetoria__fundo {
   position: absolute;
-  inset: 0;
+  top: 50%;
+  left: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  translate: 0 -50%;
+
+  white-space: nowrap;
+
+  pointer-events: none;
+
+  will-change: transform;
+}
+
+.trajetoria__fundo span {
+  color: rgba(255, 255, 255, 0.07);
+
+  font-family: var(--fonte-display);
+  font-size: clamp(7rem, 19vw, 20rem);
+  font-weight: 800;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+
+  filter: blur(calc(2px + var(--tremor) * 6px));
+}
+
+.trajetoria__fundo-ano {
+  padding-left: 20vw;
+
+  font-size: clamp(4rem, 11vw, 12rem) !important;
+  color: rgba(255, 255, 255, 0.045) !important;
+}
+
+/* FAIXA */
+
+.trajetoria__faixa {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+
+  height: 100%;
+
+  will-change: transform;
+}
+
+.painel {
+  flex: 0 0 100vw;
 
   display: flex;
   flex-direction: column;
   justify-content: center;
 
-  padding-left: 2vw;
+  padding: 0 clamp(20px, 8vw, 160px);
+
+  /* cada painel fica um pouco desfocado e apagado longe do centro */
+  opacity: calc(1 - min(1, abs(var(--d, 0)) * 0.6));
+  filter: blur(calc(min(1, abs(var(--d, 0))) * 3px));
+}
+
+.painel__meta {
+  margin-bottom: 18px;
+
+  color: #8a8a8a;
+
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.painel h2 {
+  max-width: 12ch;
 
   font-family: var(--fonte-display);
-  font-size: 15vw;
+  font-size: clamp(3rem, 8.5vw, 8.5rem);
   font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.09);
-
-  animation: deslizar 1.2s var(--ease);
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
 }
 
-.trajetoria__fundo span:last-child {
-  padding-left: 22vw;
+.painel__texto {
+  max-width: 46ch;
+  margin-top: 26px;
+
+  color: #b5b5b5;
+
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  line-height: 1.6;
 }
 
-@keyframes deslizar {
-  from { opacity: 0; transform: translateX(-6%); }
+.painel__itens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  gap: 24px;
+
+  margin-top: 34px;
+  padding-top: 22px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.trajetoria__conteudo {
-  position: relative;
+.painel__itens dt {
+  margin-bottom: 6px;
 
-  margin-left: auto;
+  color: #7a7a7a;
 
-  width: min(620px, 100%);
-
-  animation: entrar 0.8s var(--ease);
+  font-family: var(--fonte-mono);
+  font-size: 0.66rem;
+  text-transform: uppercase;
 }
 
-@keyframes entrar {
-  from { opacity: 0; transform: translateY(20px); }
+.painel__itens dd {
+  font-size: 0.95rem;
 }
 
-/* TÍTULO COM GLITCH */
+/* GLITCH: cópias deslocadas em vermelho/ciano que abrem com a velocidade */
 
 .glitch {
   position: relative;
-
-  font-family: var(--fonte-display);
-  font-size: clamp(2.8rem, 6.5vw, 6rem);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
 }
 
 .glitch::before,
@@ -86,115 +165,61 @@
   position: absolute;
   inset: 0;
 
-  white-space: normal;
+  max-width: 12ch;
+
+  pointer-events: none;
+
+  mix-blend-mode: screen;
 }
 
 .glitch::before {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.7);
-
-  transform: translate(5px, -3px);
-
-  animation: glitch 2.4s steps(1) infinite;
+  color: #ff2d55;
+  transform: translate(calc(var(--tremor) * -14px), calc(var(--tremor) * 3px));
+  opacity: calc(0.15 + var(--tremor) * 0.85);
+  clip-path: inset(0 0 52% 0);
 }
 
 .glitch::after {
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.35);
-
-  transform: translate(-4px, 4px);
-
-  animation: glitch 3.1s steps(1) infinite reverse;
+  color: #2de2ff;
+  transform: translate(calc(var(--tremor) * 14px), calc(var(--tremor) * -3px));
+  opacity: calc(0.15 + var(--tremor) * 0.85);
+  clip-path: inset(48% 0 0 0);
 }
 
-@keyframes glitch {
-  0% { clip-path: inset(0 0 85% 0); }
-  20% { clip-path: inset(40% 0 35% 0); }
-  40% { clip-path: inset(70% 0 5% 0); }
-  60% { clip-path: inset(10% 0 70% 0); }
-  80% { clip-path: inset(55% 0 20% 0); }
-  100% { clip-path: inset(0 0 85% 0); }
+/* BARRA DE PROGRESSO */
+
+.trajetoria__barra {
+  position: absolute;
+  left: clamp(20px, 4.5vw, 80px);
+  right: clamp(20px, 4.5vw, 80px);
+  bottom: 48px;
+  z-index: 3;
+
+  height: 1px;
+
+  background: rgba(255, 255, 255, 0.12);
 }
 
-.trajetoria__texto {
-  margin: 22px 0 28px;
+.trajetoria__barra span {
+  display: block;
 
-  color: #bdbdbd;
+  height: 100%;
 
-  font-size: 1rem;
-}
+  background: #fff;
 
-.trajetoria__itens {
-  display: grid;
-
-  grid-template-columns: repeat(3, 1fr);
-
-  gap: 18px;
-
-  padding-top: 18px;
-
-  border-top: 1px solid var(--linha);
-}
-
-.trajetoria__itens dt {
-  color: var(--cinza);
-
-  font-family: var(--fonte-mono);
-  font-size: 0.66rem;
-  text-transform: uppercase;
-}
-
-.trajetoria__itens dd {
-  margin-top: 4px;
-
-  font-size: 0.9rem;
-}
-
-/* ABAS */
-
-.trajetoria__abas {
-  position: relative;
-
-  margin-top: 60px;
-
-  display: flex;
-  flex-wrap: wrap;
-
-  gap: 8px;
-}
-
-.trajetoria__abas button {
-  padding: 8px 18px;
-
-  border: 1px solid var(--linha);
-  border-radius: 4px;
-
-  color: var(--cinza);
-
-  font-family: var(--fonte-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-
-  transition: all 0.3s;
-}
-
-.trajetoria__abas button:hover {
-  color: var(--branco);
-}
-
-.trajetoria__abas button.ativa {
-  background: var(--branco);
-  border-color: var(--branco);
-  color: var(--preto);
+  transform-origin: left;
 }
 
 @media (max-width: 760px) {
-
-  .trajetoria__itens {
+  .painel__itens {
     grid-template-columns: 1fr;
+    gap: 14px;
   }
+}
 
-  .trajetoria__fundo {
-    font-size: 24vw;
+@media (prefers-reduced-motion: reduce) {
+  .glitch::before,
+  .glitch::after {
+    display: none;
   }
 }
